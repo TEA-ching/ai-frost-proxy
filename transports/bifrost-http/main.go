@@ -69,6 +69,7 @@ import (
 	"github.com/maximhq/bifrost/transports/v2/bifrost-http/lib"
 	"github.com/maximhq/bifrost/transports/v2/bifrost-http/profiling"
 	bifrostServer "github.com/maximhq/bifrost/transports/v2/bifrost-http/server"
+	"github.com/maximhq/bifrost/transports/v2/frost"
 )
 
 //go:embed all:ui
@@ -104,6 +105,8 @@ func init() {
 	}
 	// Initializing server
 	server = bifrostServer.NewBifrostHTTPServer(Version, uiContent)
+	// ai-frost companion: cross-request key health + prompt-cache affinity (no-op when disabled).
+	frost.Install(server, logger)
 	// Updating server properties from flags
 	flag.StringVar(&server.Port, "port", bifrostServer.DefaultPort, "Port to run the server on")
 	flag.StringVar(&server.Host, "host", defaultHost, "Host to bind the server to (default: localhost, override with BIFROST_HOST env var)")

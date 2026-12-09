@@ -169,6 +169,13 @@ type BifrostHTTPServer struct {
 	wsSpeechHandler      *handlers.WSSpeechSessionHandler
 	webrtcLiveHandler    *handlers.WebRTCLiveHandler
 
+	// Extension points for programs embedding the server (see the frost package). They must
+	// be set before Bootstrap and are passed to bifrost.Init as-is; all are optional and
+	// leave the stock behaviour untouched when unset.
+	KeySelector     schemas.KeySelector   // custom key draw; nil = weighted random
+	KeyPoolFilter   schemas.KeyPoolFilter // vetoes keys before every draw; nil = all eligible
+	ExtraLLMPlugins []schemas.LLMPlugin   // compiled-in plugins added after the configured ones
+
 	AuthMiddleware       *handlers.AuthMiddleware
 	setupLockInstalled   bool // OSS setup-lock gate guards /api (see AuthMiddleware.SetupLockMiddleware); never set on enterprise
 	CORSMiddleware       *handlers.CorsMiddleware
@@ -3757,7 +3764,9 @@ func (s *BifrostHTTPServer) Bootstrap(ctx context.Context) error {
 		Account:            account,
 		InitialPoolSize:    clientSettings.InitialPoolSize,
 		DropExcessRequests: clientSettings.DropExcessRequests,
-		LLMPlugins:         s.Config.GetLoadedLLMPlugins(),
+		LLMPlugins:         append(append([]schemas.LLMPlugin{}, s.Config.GetLoadedLLMPlugins()...), s.ExtraLLMPlugins...),
+		KeySelector:        s.KeySelector,
+		KeyPoolFilter:      s.KeyPoolFilter,
 		MCPPlugins:         s.Config.GetLoadedMCPPlugins(),
 		A2APlugins:         s.Config.GetLoadedA2APlugins(),
 		RelayPlugins:       s.Config.GetLoadedRelayPlugins(),
