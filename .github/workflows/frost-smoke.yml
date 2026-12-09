@@ -1,0 +1,60 @@
+name: ai-frost smoke test
+
+# Pulls the PUBLISHED images from Docker Hub and checks that they start: the gateway must
+# become healthy with the companion enabled and its web UI embedded, and vault-sync must
+# refuse to start without its secrets. Run it after frost-docker.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Image tag to test
+        default: latest
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Gateway starts with the companion enabled
+        run: |
+          docker run -d --name gw -p 8080:8080 \
+            -e BIFROST_ADMIN_PASSWORD=smoke-test-password -e BIFROST_ENCRYPTION_KEY=smoke-test-key \
+            "sctg/ai-frost-proxy:${TAG}"
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:8080/health && break
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8080/health
+          echo
+          docker logs gw 2>&1 | tail -30
+          docker logs gw 2>&1 | grep -q "ai-frost companion enabled" \
+            || { echo "::error::the companion is not enabled in the published image"; exit 1; }
+
+      - name: The web UI is embedded
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/)
+          echo "GET / -> $code"
+          [ "$code" = 200 ]
+
+      - name: Gateway can be switched back to stock behaviour
+        run: |
+          docker run -d --name stock -p 8081:8080 -e FROST_KEY_HEALTH=false \
+            "sctg/ai-frost-proxy:${TAG}"
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8081/health && break; sleep 2; done
+          if docker logs stock 2>&1 | grep -q "ai-frost companion enabled"; then
+            echo "::error::FROST_KEY_HEALTH=false must disable the companion"; exit 1
+          fi
+
+      - name: vault-sync refuses to start without its secrets
+        run: |
+          set +e
+          out=$(docker run --rm "sctg/ai-frost-vault-sync:${TAG}" 2>&1); code=$?
+          echo "$out"
+          [ "$code" = 2 ] && echo "$out" | grep -q "VAULT_TOKEN"
+
+      - name: vault-sync prints its usage
+        run: docker run --rm "sctg/ai-frost-vault-sync:${TAG}" -h 2>&1 | grep -q "vault-url"
