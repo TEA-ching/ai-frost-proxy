@@ -1,0 +1,1210 @@
+{
+  "version": 1,
+  "providers": {
+    "anthropic": {
+      "protocol": "anthropic",
+      "endpoint": "https://api.anthropic.com/v1",
+      "gatewayEndpoint": "https://gateway.ai.cloudflare.com/v1/00000000000000000000000000000000/default/compat",
+      "gatewayModelPrefix": "anthropic",
+      "modelCardEndpoint": "https://claude.ai/claude-family",
+      "keys": [
+        {
+          "key": "sk-sample-anthropic-1",
+          "owner": "owner1@example.com"
+        },
+        {
+          "key": "sk-sample-anthropic-2",
+          "owner": "owner2@example.com"
+        }
+      ],
+      "models": [
+        {
+          "id": "claude-sonnet-5",
+          "usage": "chat",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "priority": 0,
+          "tpmLimit": null,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsPromptCache": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "claude-opus-4-8",
+          "usage": "chat",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "priority": 10,
+          "tpmLimit": null,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsPromptCache": true,
+          "supportsReasoning": true
+        }
+      ]
+    },
+    "arcee": {
+      "protocol": "openai",
+      "endpoint": "https://api.arcee.ai/api/v1",
+      "keys": [
+        {
+          "key": "sk-sample-arcee-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        }
+      ],
+      "models": [
+        {
+          "id": "trinity-large-thinking",
+          "usage": "chat",
+          "contextWindow": 256000,
+          "maxOutputTokens": 8192,
+          "priority": 0,
+          "tpmLimit": null,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "cohere": {
+      "protocol": "cohere",
+      "endpoint": "https://api.cohere.com/v2",
+      "keys": [
+        {
+          "key": "sk-sample-cohere-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        },
+        {
+          "key": "sk-sample-cohere-2",
+          "owner": "owner2@example.com",
+          "type": "free"
+        }
+      ],
+      "models": [
+        {
+          "id": "command-a-03-2025",
+          "usage": "chat",
+          "contextWindow": 288000,
+          "maxOutputTokens": 288000,
+          "tpmLimit": null,
+          "priority": 0,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": false,
+          "supportsTools": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "command-a-plus-05-2026",
+          "usage": "chat",
+          "contextWindow": 436000,
+          "maxOutputTokens": 436000,
+          "tpmLimit": null,
+          "priority": 10,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "outputModalities": [
+            "text",
+            "image"
+          ],
+          "supportsImages": true,
+          "supportsTools": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "command-a-reasoning-08-2025",
+          "usage": "chat",
+          "contextWindow": 288768,
+          "maxOutputTokens": 288768,
+          "tpmLimit": null,
+          "priority": 20,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": false,
+          "supportsTools": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "command-a-translate-08-2025",
+          "usage": "chat",
+          "contextWindow": 8992,
+          "maxOutputTokens": 8992,
+          "tpmLimit": null,
+          "priority": 30,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": false,
+          "supportsTools": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "command-a-vision-07-2025",
+          "usage": "chat",
+          "contextWindow": 128000,
+          "maxOutputTokens": 128000,
+          "tpmLimit": null,
+          "priority": 40,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": true,
+          "supportsTools": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "cohere-transcribe-03-2026",
+          "usage": "transcription",
+          "contextWindow": 32768,
+          "maxOutputTokens": 32768,
+          "tpmLimit": null,
+          "priority": 50,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": false,
+          "supportsTools": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "c4ai-aya-expanse-32b",
+          "usage": "chat",
+          "contextWindow": 128000,
+          "maxOutputTokens": 128000,
+          "tpmLimit": null,
+          "priority": 60,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": false,
+          "supportsTools": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "embed-english-light-v3.0",
+          "usage": "embedding",
+          "contextWindow": 512,
+          "maxOutputTokens": 512,
+          "tpmLimit": null,
+          "priority": 120,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": false,
+          "supportsTools": false,
+          "supportsReasoning": false
+        }
+      ]
+    },
+    "elevenlabs": {
+      "protocol": "openai",
+      "endpoint": "https://api.elevenlabs.io",
+      "keys": [
+        {
+          "key": "sk-sample-elevenlabs-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        },
+        {
+          "key": "sk-sample-elevenlabs-2",
+          "owner": "owner2@example.com",
+          "type": "free"
+        }
+      ],
+      "models": []
+    },
+    "gemini": {
+      "protocol": "gemini",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+      "gatewayEndpoint": "https://gateway.ai.cloudflare.com/v1/00000000000000000000000000000000/default/compat",
+      "gatewayModelPrefix": "google-ai-studio",
+      "modelCardEndpoint": "https://ai.google.dev/gemini-api/docs/models/{model}",
+      "keys": [
+        {
+          "key": "sk-sample-gemini-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        },
+        {
+          "key": "sk-sample-gemini-2",
+          "owner": "owner2@example.com",
+          "type": "free"
+        }
+      ],
+      "models": [
+        {
+          "id": "gemini-3-flash-preview",
+          "usage": "chat",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "tpmLimit": null,
+          "supportsPromptCache": true,
+          "supportsReasoning": true,
+          "supportsTools": true,
+          "priority": 0,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "gemini-3.1-pro-preview",
+          "usage": "chat",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "tpmLimit": null,
+          "supportsPromptCache": true,
+          "supportsReasoning": true,
+          "supportsTools": true,
+          "priority": 10,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "gemini-flash-latest",
+          "usage": "chat",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "tpmLimit": null,
+          "priority": 20,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "gemini-flash-lite-latest",
+          "usage": "chat",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 65536,
+          "tpmLimit": null,
+          "priority": 30,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "nano-banana-pro-preview",
+          "usage": "chat",
+          "contextWindow": 131072,
+          "maxOutputTokens": 32768,
+          "tpmLimit": null,
+          "priority": 40,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "gemini-embedding-2",
+          "usage": "embedding",
+          "contextWindow": 8192,
+          "maxOutputTokens": 3072,
+          "priority": 1000,
+          "tpmLimit": null,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "groq": {
+      "protocol": "openai",
+      "endpoint": "https://api.groq.com/openai/v1",
+      "gatewayEndpoint": "https://gateway.ai.cloudflare.com/v1/00000000000000000000000000000000/default/compat",
+      "gatewayModelPrefix": "groq",
+      "modelCardEndpoint": "https://console.groq.com/docs/model/{model}",
+      "keys": [
+        {
+          "key": "sk-sample-groq-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        },
+        {
+          "key": "sk-sample-groq-2",
+          "owner": "owner2@example.com",
+          "type": "free"
+        }
+      ],
+      "models": [
+        {
+          "id": "openai/gpt-oss-120b",
+          "usage": "chat",
+          "contextWindow": 131072,
+          "maxOutputTokens": 65536,
+          "tpmLimit": null,
+          "priority": 0,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "usage": "chat",
+          "contextWindow": 131072,
+          "maxOutputTokens": 65536,
+          "tpmLimit": null,
+          "priority": 10,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "allam-2-7b",
+          "usage": "chat",
+          "contextWindow": 4096,
+          "maxOutputTokens": 4096,
+          "tpmLimit": null,
+          "priority": 20,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "canopylabs/orpheus-arabic-saudi",
+          "usage": "tts",
+          "contextWindow": 4000,
+          "maxOutputTokens": 50000,
+          "tpmLimit": null,
+          "priority": 30,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "audio"
+          ]
+        },
+        {
+          "id": "meta-llama/llama-prompt-guard-2-22m",
+          "usage": "chat",
+          "contextWindow": 512,
+          "maxOutputTokens": 512,
+          "tpmLimit": null,
+          "priority": 50,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "meta-llama/llama-prompt-guard-2-86m",
+          "usage": "chat",
+          "contextWindow": 512,
+          "maxOutputTokens": 512,
+          "tpmLimit": null,
+          "priority": 60,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "openai/gpt-oss-safeguard-20b",
+          "usage": "chat",
+          "contextWindow": 131072,
+          "maxOutputTokens": 65536,
+          "tpmLimit": null,
+          "priority": 70,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "whisper-large-v3",
+          "usage": "transcription",
+          "contextWindow": 448,
+          "maxOutputTokens": 448,
+          "tpmLimit": null,
+          "priority": 80,
+          "inputModalities": [
+            "audio"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "mistral": {
+      "protocol": "mistral",
+      "endpoint": "https://api.mistral.ai/v1",
+      "gatewayEndpoint": "https://gateway.ai.cloudflare.com/v1/00000000000000000000000000000000/default/compat",
+      "gatewayModelPrefix": "mistral",
+      "modelCardEndpoint": "https://docs.mistral.ai/models/model-cards/{model}",
+      "userAgent": "Mistral-Vibe/2.14.1",
+      "keys": [
+        {
+          "key": "sk-sample-mistral-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        },
+        {
+          "key": "sk-sample-mistral-2",
+          "owner": "owner2@example.com",
+          "type": "free"
+        },
+        {
+          "key": "sk-sample-mistral-expired",
+          "owner": "owner3@example.com",
+          "type": "expired"
+        }
+      ],
+      "models": [
+        {
+          "id": "codestral-latest",
+          "usage": "chat",
+          "contextWindow": 256000,
+          "maxOutputTokens": 256000,
+          "tpmLimit": null,
+          "priority": 0,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "ministral-14b-latest",
+          "usage": "chat",
+          "contextWindow": 262144,
+          "maxOutputTokens": 262144,
+          "tpmLimit": null,
+          "priority": 10,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "mistral-large-4",
+          "usage": "chat",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 64000,
+          "priority": 10,
+          "tpmLimit": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "ministral-3b-latest",
+          "usage": "chat",
+          "contextWindow": 131072,
+          "maxOutputTokens": 131072,
+          "tpmLimit": null,
+          "priority": 20,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "ministral-8b-latest",
+          "usage": "chat",
+          "contextWindow": 262144,
+          "maxOutputTokens": 262144,
+          "tpmLimit": null,
+          "priority": 30,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "mistral-code-fim-latest",
+          "usage": "chat",
+          "contextWindow": 256000,
+          "maxOutputTokens": 256000,
+          "tpmLimit": null,
+          "priority": 40,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "voxtral-mini-latest",
+          "usage": "transcription",
+          "contextWindow": 16384,
+          "maxOutputTokens": 16384,
+          "tpmLimit": null,
+          "priority": 100,
+          "inputModalities": [
+            "audio"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "voxtral-mini-tts-latest",
+          "usage": "tts",
+          "contextWindow": 4096,
+          "maxOutputTokens": 4096,
+          "tpmLimit": null,
+          "priority": 130,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "audio"
+          ]
+        },
+        {
+          "id": "codestral-embed",
+          "usage": "embedding",
+          "contextWindow": 8192,
+          "maxOutputTokens": 0,
+          "tpmLimit": null,
+          "priority": 160,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "morph": {
+      "protocol": "openai",
+      "endpoint": "https://api.morphllm.com/v1",
+      "gatewayEndpoint": "https://gateway.ai.cloudflare.com/v1/00000000000000000000000000000000/default/compat",
+      "gatewayModelPrefix": "custom-morph",
+      "keys": [
+        {
+          "key": "sk-sample-morph-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        },
+        {
+          "key": "sk-sample-morph-2",
+          "owner": "owner2@example.com",
+          "type": "free"
+        }
+      ],
+      "models": [
+        {
+          "id": "morph-kimik3",
+          "usage": "chat",
+          "contextWindow": 1048576,
+          "maxOutputTokens": 1048576,
+          "priority": 10,
+          "tpmLimit": null,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsTools": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "morph-v3-fast",
+          "usage": "chat",
+          "contextWindow": 81900,
+          "maxOutputTokens": 38000,
+          "priority": 100,
+          "tpmLimit": null,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "nvidia": {
+      "protocol": "openai",
+      "endpoint": "https://integrate.api.nvidia.com/v1",
+      "modelCardEndpoint": "https://build.nvidia.com/{model}/modelcard",
+      "keys": [
+        {
+          "key": "sk-sample-nvidia-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        },
+        {
+          "key": "sk-sample-nvidia-2",
+          "owner": "owner2@example.com",
+          "type": "free"
+        }
+      ],
+      "models": [
+        {
+          "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "usage": "chat",
+          "contextWindow": 262000,
+          "maxOutputTokens": 32000,
+          "priority": 0,
+          "tpmLimit": null,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsPromptCache": true,
+          "supportsTools": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "usage": "chat",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 62556,
+          "priority": 10,
+          "tpmLimit": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": true,
+          "supportsPromptCache": true,
+          "supportsTools": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "usage": "chat",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32000,
+          "priority": 20,
+          "tpmLimit": null,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsPromptCache": true,
+          "supportsTools": true,
+          "supportsReasoning": true
+        }
+      ]
+    },
+    "openai": {
+      "protocol": "openai",
+      "endpoint": "https://api.openai.com/v1",
+      "modelCardEndpoint": "https://platform.openai.com/docs/models",
+      "keys": [
+        {
+          "key": "sk-sample-openai-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        }
+      ],
+      "models": [
+        {
+          "id": "gpt-4.1",
+          "usage": "chat",
+          "contextWindow": 1047576,
+          "maxOutputTokens": 32768,
+          "priority": 0,
+          "tpmLimit": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": true,
+          "supportsPromptCache": true,
+          "supportsTools": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "gpt-4.1-mini",
+          "usage": "chat",
+          "contextWindow": 1047576,
+          "maxOutputTokens": 32768,
+          "priority": 10,
+          "tpmLimit": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": true,
+          "supportsPromptCache": true,
+          "supportsTools": true,
+          "supportsReasoning": false
+        }
+      ]
+    },
+    "openrouter": {
+      "protocol": "openai",
+      "endpoint": "https://openrouter.ai/api/v1",
+      "gatewayEndpoint": "https://gateway.ai.cloudflare.com/v1/00000000000000000000000000000000/default/compat",
+      "gatewayModelPrefix": "openrouter",
+      "modelCardEndpoint": "https://openrouter.ai/{model}",
+      "keys": [
+        {
+          "key": "sk-sample-openrouter-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        },
+        {
+          "key": "sk-sample-openrouter-2",
+          "owner": "owner2@example.com",
+          "type": "free"
+        }
+      ],
+      "models": [
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "usage": "chat",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "tpmLimit": null,
+          "priority": 0,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": false,
+          "supportsPromptCache": false,
+          "supportsTools": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "usage": "chat",
+          "contextWindow": 262144,
+          "maxOutputTokens": 32768,
+          "tpmLimit": null,
+          "priority": 10,
+          "inputModalities": [
+            "image",
+            "text",
+            "video"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": true,
+          "supportsPromptCache": false,
+          "supportsTools": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "google/gemma-4-31b-it:free",
+          "usage": "chat",
+          "contextWindow": 262144,
+          "maxOutputTokens": 32768,
+          "tpmLimit": null,
+          "priority": 20,
+          "inputModalities": [
+            "image",
+            "text",
+            "video"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": true,
+          "supportsPromptCache": false,
+          "supportsTools": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "usage": "chat",
+          "contextWindow": 256000,
+          "maxOutputTokens": 65536,
+          "tpmLimit": null,
+          "priority": 30,
+          "inputModalities": [
+            "text",
+            "audio",
+            "image",
+            "video"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": true,
+          "supportsPromptCache": false,
+          "supportsTools": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning:free",
+          "usage": "chat",
+          "contextWindow": 1000000,
+          "maxOutputTokens": 65536,
+          "tpmLimit": null,
+          "priority": 40,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": false,
+          "supportsPromptCache": false,
+          "supportsTools": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "fish-audio/s2.1-pro-free:free",
+          "usage": "chat",
+          "contextWindow": 0,
+          "maxOutputTokens": 0,
+          "tpmLimit": null,
+          "priority": 50,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": false,
+          "supportsPromptCache": false,
+          "supportsTools": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "nvidia/nemotron-3.5-embed-1b:free",
+          "usage": "embedding",
+          "contextWindow": 32768,
+          "maxOutputTokens": 0,
+          "tpmLimit": null,
+          "priority": 140,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ],
+          "supportsImages": false,
+          "supportsPromptCache": false,
+          "supportsTools": false,
+          "supportsReasoning": false
+        }
+      ]
+    },
+    "sambanova": {
+      "protocol": "openai",
+      "endpoint": "https://api.sambanova.ai/v1",
+      "gatewayEndpoint": "https://gateway.ai.cloudflare.com/v1/00000000000000000000000000000000/default/compat",
+      "gatewayModelPrefix": "custom-sambanova",
+      "modelCardEndpoint": "https://huggingface.co/{model}",
+      "keys": [
+        {
+          "key": "sk-sample-sambanova-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        },
+        {
+          "key": "sk-sample-sambanova-2",
+          "owner": "owner2@example.com",
+          "type": "free"
+        }
+      ],
+      "models": [
+        {
+          "id": "DeepSeek-V3.1",
+          "usage": "chat",
+          "contextWindow": 131072,
+          "maxOutputTokens": 7168,
+          "tpmLimit": null,
+          "priority": 0,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "Meta-Llama-3.3-70B-Instruct",
+          "usage": "chat",
+          "contextWindow": 131072,
+          "maxOutputTokens": 3072,
+          "tpmLimit": null,
+          "priority": 10,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "gpt-oss-120b",
+          "usage": "chat",
+          "contextWindow": 131072,
+          "maxOutputTokens": 131072,
+          "tpmLimit": null,
+          "priority": 20,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "gemma-3-12b-it",
+          "usage": "chat",
+          "contextWindow": 131072,
+          "maxOutputTokens": 131072,
+          "tpmLimit": null,
+          "priority": 30,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "Llama-4-Maverick-17B-128E-Instruct",
+          "usage": "chat",
+          "contextWindow": 131072,
+          "maxOutputTokens": 4096,
+          "tpmLimit": null,
+          "priority": 40,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "MiniMax-M2.7",
+          "usage": "chat",
+          "contextWindow": 196608,
+          "maxOutputTokens": 196608,
+          "tpmLimit": null,
+          "priority": 50,
+          "inputModalities": [
+            "text"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "vibe": {
+      "protocol": "mistral",
+      "endpoint": "https://api.mistral.ai/v1",
+      "userAgent": "mistral-client-python/Mistral-Vibe/2.25.8",
+      "keys": [
+        {
+          "key": "sk-sample-vibe-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        },
+        {
+          "key": "sk-sample-vibe-2",
+          "owner": "owner2@example.com",
+          "type": "free"
+        }
+      ],
+      "models": [
+        {
+          "id": "mistral-vibe-cli-latest",
+          "usage": "chat",
+          "contextWindow": 262144,
+          "maxOutputTokens": 262144,
+          "tpmLimit": null,
+          "priority": 0,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        },
+        {
+          "id": "mistral-vibe-cli-fast",
+          "usage": "chat",
+          "contextWindow": 262144,
+          "maxOutputTokens": 262144,
+          "tpmLimit": null,
+          "priority": 10,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "outputModalities": [
+            "text"
+          ]
+        }
+      ]
+    }
+  },
+  "crawlers": {
+    "firecrawl": {
+      "protocol": "firecrawl",
+      "endpoint": "https://api.firecrawl.dev/v2",
+      "keys": [
+        {
+          "key": "sk-sample-crawler-firecrawl-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        },
+        {
+          "key": "sk-sample-crawler-firecrawl-2",
+          "owner": "owner2@example.com",
+          "type": "free"
+        }
+      ]
+    },
+    "exa": {
+      "protocol": "exa",
+      "endpoint": "https://api.exa.ai",
+      "keys": [
+        {
+          "key": "sk-sample-crawler-exa-1",
+          "owner": "owner1@example.com",
+          "type": "free",
+          "managementKey": "sample-exa-management-key"
+        },
+        {
+          "key": "sk-sample-crawler-exa-2",
+          "owner": "owner2@example.com",
+          "type": "free",
+          "managementKey": "sample-exa-management-key"
+        }
+      ]
+    },
+    "scrapegrapheai": {
+      "protocol": "scrapegraphai",
+      "endpoint": "https://v2-api.scrapegraphai.com/api",
+      "keys": [
+        {
+          "key": "sk-sample-crawler-scrapegrapheai-1",
+          "owner": "owner1@example.com",
+          "type": "free"
+        }
+      ]
+    }
+  },
+  "weatherApi": {
+    "protocol": {
+      "protocol": "meteoblue"
+    },
+    "endpoint": "https://my.meteoblue.com",
+    "keys": [
+      {
+        "key": "sample-meteoblue-key-1",
+        "owner": "owner1@example.com",
+        "type": "free",
+        "sharedSecret": "sample-meteoblue-secret-1",
+        "signatureType": "hmac-sha256"
+      },
+      {
+        "key": "sample-meteoblue-key-2",
+        "owner": "owner2@example.com",
+        "type": "free",
+        "sharedSecret": "sample-meteoblue-secret-2",
+        "signatureType": "hmac-sha256"
+      }
+    ]
+  }
+}
