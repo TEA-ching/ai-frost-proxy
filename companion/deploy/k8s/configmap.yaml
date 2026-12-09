@@ -1,0 +1,49 @@
+# Static part of the gateway configuration. Providers and API keys come from the vault
+# through the vault-sync sidecar; only what the vault does not describe lives here.
+#
+# Values written "env.NAME" are read by Bifrost from the container environment, so no
+# secret appears in this file.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-frost-config
+data:
+  config.json: |
+    {
+      "encryption_key": "env.BIFROST_ENCRYPTION_KEY",
+      "client": {
+        "enforce_auth_on_inference": true
+      },
+      "governance": {
+        "auth_config": {
+          "admin_username": "admin",
+          "admin_password": "env.BIFROST_ADMIN_PASSWORD",
+          "is_enabled": true,
+          "disable_auth_on_inference": false
+        }
+      },
+      "config_store": {
+        "enabled": true,
+        "type": "sqlite",
+        "config": { "path": "/app/data/config.db" }
+      },
+      "logs_store": {
+        "enabled": true,
+        "type": "sqlite",
+        "config": { "path": "/app/data/logs.db" }
+      },
+      "providers": {
+        "ollama": {
+          "network_config": { "allow_private_network": true },
+          "keys": [
+            {
+              "name": "ollama-cluster",
+              "value": "",
+              "models": ["*"],
+              "weight": 1.0,
+              "ollama_key_config": { "url": "http://ollama.ollama.svc.cluster.local:11434" }
+            }
+          ]
+        }
+      }
+    }

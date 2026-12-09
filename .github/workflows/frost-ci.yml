@@ -1,0 +1,89 @@
+name: ai-frost CI
+
+# Tests the fork's additions (transports/frost and companion/): unit tests, then the
+# end-to-end tests that run a real gateway. Upstream's own workflows are left untouched.
+on:
+  push:
+    branches: [dev]
+    paths:
+      - 'transports/**'
+      - 'companion/**'
+      - 'core/**'
+      - 'framework/**'
+      - 'plugins/**'
+      - '.github/workflows/frost-ci.yml'
+  pull_request:
+    paths:
+      - 'transports/frost/**'
+      - 'companion/**'
+      - '.github/workflows/frost-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vault-sync:
+    name: vault-sync unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: companion/vault-sync/go.mod
+          cache-dependency-path: companion/vault-sync/go.mod
+      - name: Vet and test
+        working-directory: companion/vault-sync
+        run: |
+          go vet ./...
+          go test ./...
+
+  gateway:
+    name: gateway build and end-to-end tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: transports/go.mod
+          cache: false
+      - name: Cache Go modules and build cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: frost-gateway-${{ runner.os }}-${{ hashFiles('transports/go.sum', 'core/go.sum', 'framework/go.sum') }}
+          restore-keys: frost-gateway-${{ runner.os }}-
+
+      # The repository is ahead of its published modules, so (like Dockerfile.local) the
+      # gateway is built from the local core, framework, plugins and transports.
+      - name: Create the Go workspace
+        run: |
+          go work init ./core ./framework ./transports
+          for d in plugins/*/; do [ -f "$d/go.mod" ] && go work use "$d"; done
+          # The gateway embeds its web UI; a placeholder is enough for these tests.
+          mkdir -p transports/bifrost-http/ui && echo '<!-- placeholder -->' > transports/bifrost-http/ui/index.html
+
+      - name: Unit tests of the frost packages
+        working-directory: transports
+        run: go test ./frost/...
+
+      - name: Build the gateway
+        working-directory: transports
+        env:
+          CGO_ENABLED: '1'
+        run: go build -tags sqlite_static -o "$RUNNER_TEMP/frost-gateway" ./bifrost-http
+
+      - name: End-to-end tests (key health, affinity)
+        working-directory: transports
+        env:
+          FROST_GATEWAY_BIN: ${{ runner.temp }}/frost-gateway
+        run: go test ./frost/e2e/ -v -count=1
+
+      - name: End-to-end test (vault to gateway)
+        working-directory: companion/vault-sync
+        env:
+          FROST_GATEWAY_BIN: ${{ runner.temp }}/frost-gateway
+          GOWORK: 'off'
+        run: go test ./e2e/ -v -count=1

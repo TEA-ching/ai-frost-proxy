@@ -1,0 +1,50 @@
+name: ai-frost Docker images
+
+# Builds and publishes the multi-arch (amd64 + arm64) images to Docker Hub with the
+# sctg-development/build-multi-arch-docker-action:
+#   sctg/ai-frost-proxy        the Bifrost gateway with the key-health companion
+#   sctg/ai-frost-vault-sync   the sidecar that configures the gateway from the ai-proxy vault
+#
+# A tag frost-vX.Y.Z publishes X.Y.Z and latest; a manual run (workflow_dispatch) publishes
+# latest and a sha-<commit> tag.
+on:
+  push:
+    tags: ['frost-v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: sctg/ai-frost-proxy
+            prefix: ai-frost-proxy
+            # Dockerfile.local builds from the local core/framework/plugins/transports with a
+            # go.work: the repository is ahead of its published modules.
+            dockerfile: transports/Dockerfile.local
+            context: .
+            build-args: VERSION=${{ github.ref_name }}
+          - image: sctg/ai-frost-vault-sync
+            prefix: ai-frost-vault-sync
+            dockerfile: companion/vault-sync/Dockerfile
+            context: companion/vault-sync
+            build-args: ''
+    uses: sctg-development/build-multi-arch-docker-action/.github/workflows/build.yml@v2
+    with:
+      dockerfile: ${{ matrix.dockerfile }}
+      context: ${{ matrix.context }}
+      image: ${{ matrix.image }}
+      build-args: ${{ matrix.build-args }}
+      # the gateway image (Node UI build + Go build) needs the disk space
+      cleanup: true
+      # unique per image: it names the digest artifacts and the build cache scope
+      artifact-prefix: ${{ matrix.prefix }}-${{ github.run_id }}
+      tags: |
+        type=match,pattern=frost-v(\d+\.\d+\.\d+),group=1
+        type=raw,value=latest
+        type=sha
+    secrets:
+      DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+      DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
