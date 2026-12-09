@@ -12,6 +12,14 @@ on:
     tags: ['frost-v*']
   workflow_dispatch:
 
+# The reusable workflow has a job that asks for these permissions (release upload and build
+# attestation). A caller must grant at least what the called workflow requests, otherwise the
+# run fails at startup; this repository's default token is read-only.
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
 jobs:
   build:
     name: ${{ matrix.image }}
