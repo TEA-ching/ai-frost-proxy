@@ -20,28 +20,41 @@ import (
 // deletes keys carrying it, so keys added by hand in Bifrost are never touched.
 const ManagedPrefix = "fv-"
 
-// standardProviders are the provider names Bifrost implements natively. A provider with
-// one of these names MUST be configured as that native provider: Bifrost refuses a
-// custom provider named like a standard one.
+// standardProviders are the provider names Bifrost implements natively
+// (schemas.StandardProviders). A provider with one of these names MUST be configured as
+// that native provider: Bifrost refuses a custom provider named like a standard one.
+//
+// This list is copied from Bifrost, which this module deliberately does not import; the
+// test in transports/frost/listsguard fails if it drifts after an upstream update.
 var standardProviders = map[string]bool{
-	"anthropic": true, "azure": true, "baseten": true, "bedrock": true, "bedrock_mantle": true,
-	"byteplus": true, "cerebras": true, "cloudflare": true, "cohere": true, "databricks": true,
-	"deepseek": true, "elevenlabs": true, "fireworks": true, "gemini": true, "githubcopilot": true,
-	"groq": true, "huggingface": true, "kimchi": true, "machgen": true, "minimax": true,
-	"mistral": true, "nebius": true, "ollama": true, "openai": true, "opencode": true,
-	"openrouter": true, "parasail": true, "perplexity": true, "replicate": true, "runware": true,
-	"runway": true, "sagemaker": true, "sarvam": true, "sgl": true, "soniox": true,
-	"typesafe": true, "vertex": true, "vllm": true, "wafer": true, "xai": true,
+	"anthropic": true, "azure": true, "bedrock": true, "bedrock_mantle": true, "sagemaker": true,
+	"cerebras": true, "cohere": true, "deepseek": true, "gemini": true, "groq": true,
+	"mistral": true, "ollama": true, "opencode-go": true, "opencode-zen": true, "openai": true,
+	"parasail": true, "perplexity": true, "sgl": true, "vertex": true, "openrouter": true,
+	"elevenlabs": true, "huggingface": true, "nebius": true, "xai": true, "replicate": true,
+	"vllm": true, "runway": true, "runware": true, "fireworks": true, "sarvam": true,
+	"wafer": true, "github-copilot": true, "databricks": true, "cloudflare": true,
+	"typesafe": true, "minimax": true, "byteplus": true, "machgen": true, "baseten": true,
+	"kimchi": true, "soniox": true,
 }
 
-// nativeProtocols maps a vault wire protocol to the Bifrost base provider type that
-// speaks it. Every other protocol is treated as OpenAI-compatible.
-var nativeProtocols = map[string]string{
-	"anthropic": "anthropic",
-	"gemini":    "gemini",
-	"cohere":    "cohere",
-	"mistral":   "mistral",
-	"openai":    "openai",
+// supportedBaseTypes are the provider types Bifrost accepts as the base of a CUSTOM
+// provider (schemas.SupportedBaseProviders): narrower than the standard providers (Mistral,
+// for instance, is not one). Also checked by transports/frost/listsguard.
+var supportedBaseTypes = map[string]bool{
+	"anthropic": true, "bedrock": true, "cohere": true, "gemini": true, "openai": true,
+	"huggingface": true, "replicate": true, "typesafe": true,
+}
+
+// baseTypeFor returns the Bifrost base provider type to build a custom provider of the given
+// vault protocol on. A protocol that is not a supported base type is treated as
+// OpenAI-compatible: that is how every such provider in practice speaks (Mistral's API
+// included), at the price of losing provider-specific features.
+func baseTypeFor(protocol string) string {
+	if p := strings.ToLower(protocol); supportedBaseTypes[p] {
+		return p
+	}
+	return "openai"
 }
 
 // versionSegment matches a trailing API-version path segment such as /v1, /v1beta, /v2.
@@ -101,7 +114,8 @@ type Provider struct {
 	// Custom is true when the provider needs a custom_provider_config (its name is not
 	// a Bifrost standard provider).
 	Custom bool
-	// BaseURL is the endpoint without its trailing version segment, as Bifrost expects.
+	// BaseURL is the endpoint in the form Bifrost expects: without its trailing version
+	// segment, except for Gemini (see baseURLFor).
 	BaseURL   string
 	UserAgent string
 	// AllowPrivate lets the endpoint resolve to a private network address.
@@ -122,10 +136,7 @@ func Build(cfg *vault.Config, opts Options) []Provider {
 		if len(keys) == 0 {
 			continue
 		}
-		base := nativeProtocols[strings.ToLower(vp.Protocol)]
-		if base == "" {
-			base = "openai"
-		}
+		base := baseTypeFor(vp.Protocol)
 		custom := !standardProviders[name]
 		if !custom {
 			// A native provider is its own base type, whatever the vault protocol says.
@@ -135,7 +146,7 @@ func Build(cfg *vault.Config, opts Options) []Provider {
 			Name:         name,
 			BaseType:     base,
 			Custom:       custom,
-			BaseURL:      TrimVersion(vp.Endpoint),
+			BaseURL:      baseURLFor(base, vp.Endpoint),
 			UserAgent:    vp.UserAgent,
 			AllowPrivate: opts.AllowPrivate[name],
 			Keys:         keys,
@@ -143,6 +154,19 @@ func Build(cfg *vault.Config, opts Options) []Provider {
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
 	return out
+}
+
+// baseURLFor returns the base URL Bifrost wants for a provider of the given base type.
+//
+// Most providers append their versioned path themselves (/v1/chat/completions, /v2/chat,
+// /v1/messages), so the vault endpoint's version suffix must go. Gemini is the exception:
+// Bifrost's own default base is https://generativelanguage.googleapis.com/v1beta and it
+// appends only /models/<model>:generateContent, so there the version must stay.
+func baseURLFor(baseType, endpoint string) string {
+	if baseType == "gemini" {
+		return strings.TrimRight(strings.TrimSpace(endpoint), "/")
+	}
+	return TrimVersion(endpoint)
 }
 
 // TrimVersion removes the trailing slash and API-version segment of an endpoint:

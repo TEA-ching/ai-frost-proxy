@@ -71,12 +71,29 @@ func TestNativeAndCustomProviders(t *testing.T) {
 	}
 }
 
-func TestEndpointsAreStrippedOfTheirVersion(t *testing.T) {
+func TestEndpointsAreStrippedOfTheirVersionExceptGemini(t *testing.T) {
 	ps := byName(Build(fixture(t), DefaultOptions()))
 	for name, p := range ps {
-		if versionSegment.MatchString(p.BaseURL) || strings.HasSuffix(p.BaseURL, "/") {
-			t.Errorf("%s base URL still has a version/slash: %s", name, p.BaseURL)
+		if strings.HasSuffix(p.BaseURL, "/") {
+			t.Errorf("%s base URL has a trailing slash: %s", name, p.BaseURL)
 		}
+		if name != "gemini" && versionSegment.MatchString(p.BaseURL) {
+			t.Errorf("%s base URL still has a version segment: %s", name, p.BaseURL)
+		}
+	}
+}
+
+// Regression found by syncing the real vault: Bifrost's Gemini provider appends only
+// /models/<model>:generateContent to its base URL, whose default already ends in /v1beta.
+// Stripping the version (as for every other provider) would call a path that does not exist.
+func TestGeminiKeepsItsVersionSegment(t *testing.T) {
+	ps := byName(Build(fixture(t), DefaultOptions()))
+	if got := ps["gemini"].BaseURL; got != "https://generativelanguage.googleapis.com/v1beta" {
+		t.Fatalf("gemini must keep /v1beta, got %q", got)
+	}
+	// Providers that append /v1/... themselves must lose it.
+	if got := ps["groq"].BaseURL; got != "https://api.groq.com/openai" {
+		t.Fatalf("groq base URL: %q", got)
 	}
 }
 
@@ -193,5 +210,30 @@ func TestAllowPrivateIsPerProvider(t *testing.T) {
 	got := byName(Build(cfg, opts))
 	if !got["ollama"].AllowPrivate || got["groq"].AllowPrivate {
 		t.Fatalf("private networks must be allowed only where requested: %+v", got)
+	}
+}
+
+// Real-vault regression: Bifrost refuses "mistral" as the base of a custom provider, so a
+// provider speaking the Mistral protocol under a non-standard name (the vault's "vibe") must
+// become an OpenAI-compatible custom provider.
+func TestMistralProtocolUnderACustomNameFallsBackToOpenAI(t *testing.T) {
+	cfg := &vault.Config{Providers: map[string]vault.Provider{
+		"vibe": {Protocol: "mistral", Endpoint: "https://api.mistral.ai/v1", UserAgent: "Mistral-Vibe/2.25.8",
+			Keys: []vault.Key{{Key: "k-000001"}}},
+	}}
+	p := Build(cfg, DefaultOptions())[0]
+	if !p.Custom || p.BaseType != "openai" {
+		t.Fatalf("expected a custom openai-based provider, got custom=%v base=%q", p.Custom, p.BaseType)
+	}
+	if p.UserAgent != "Mistral-Vibe/2.25.8" {
+		t.Fatal("the User-Agent must be preserved")
+	}
+}
+
+func TestEveryCustomBaseTypeIsSupportedByBifrost(t *testing.T) {
+	for _, proto := range []string{"anthropic", "gemini", "cohere", "mistral", "openai", "something-else", ""} {
+		if base := baseTypeFor(proto); !supportedBaseTypes[base] {
+			t.Errorf("protocol %q maps to %q, which Bifrost would reject as a base type", proto, base)
+		}
 	}
 }
